@@ -1,6 +1,6 @@
 "SETTINGS_TITLE" = "YouPiP";
 
-"ENABLED" = "Enabled";
+"ENABLED" = "Activé";
 "ENABLED_DESC" = "Le redémarrage de l'application est nécessaire.";
 
 "USE_PIP_BUTTON" = "Utiliser le bouton PiP";
