@@ -402,6 +402,18 @@ BOOL YTSingleVideo_isLivePlayback_override = NO;
 
 %end
 
+static BOOL shouldHandleAppWillResignActive(YTPlayerPIPController *self) {
+    if (!UseAllPiPMethod()) {
+        // If PiP button on, PiP doesn't activate on app resign unless it's from user
+        BOOL hasPiPButton = UsePiPButton() || UseTabBarPiPButton();
+        BOOL disablePiP = hasPiPButton && !FromUser;
+        if (disablePiP) return NO;
+    }
+    if (LegacyPiP())
+        activatePiPBase(self);
+    return YES;
+}
+
 %hook YTPlayerPIPController
 
 - (BOOL)canInvokePictureInPicture {
@@ -424,15 +436,13 @@ BOOL YTSingleVideo_isLivePlayback_override = NO;
 }
 
 - (void)appWillResignActive:(id)arg1 {
-    if (!UseAllPiPMethod()) {
-        // If PiP button on, PiP doesn't activate on app resign unless it's from user
-        BOOL hasPiPButton = UsePiPButton() || UseTabBarPiPButton();
-        BOOL disablePiP = hasPiPButton && !FromUser;
-        if (disablePiP) return;
-    }
-    if (LegacyPiP())
-        activatePiPBase(self);
-    %orig;
+    if (shouldHandleAppWillResignActive(self))
+        %orig;
+}
+
+- (void)appWillResignActive {
+    if (shouldHandleAppWillResignActive(self))
+        %orig;
 }
 
 %end
