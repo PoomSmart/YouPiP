@@ -12,5 +12,6 @@
 #define PiPAllActivationMethodKey @"PiPAllActivationMethodKey"
 #define NoMiniPlayerPiPKey @"NoMiniPlayerPiPKey"
 #define NonBackgroundableKey @"NonBackgroundableKey"
+#define CaptionsKey @"YouPiPCaptions"
 
 #endif

@@ -3,6 +3,9 @@
 "ENABLED" = "Engedélyezve";
 "ENABLED_DESC" = "Az alkalmazás újraindítása szükséges.";
 
+"CAPTIONS" = "Feliratok";
+"CAPTIONS_DESC" = "Feliratok megjelenítése a PiP-ben.";
+
 "USE_PIP_BUTTON" = "Használja a PiP gombot";
 "USE_PIP_BUTTON_DESC" = "Adjon hozzá egy PiP gombot a videovezérlő fedvényéhez, hogy aktiválja a kép a képben funkciót az alkalmazás elvetése helyett.";
 

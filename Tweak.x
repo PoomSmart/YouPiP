@@ -73,6 +73,10 @@ BOOL NonBackgroundable() {
     return [[NSUserDefaults standardUserDefaults] boolForKey:NonBackgroundableKey];
 }
 
+BOOL YouPiPCaptionsEnabled() {
+    return [[NSUserDefaults standardUserDefaults] boolForKey:CaptionsKey];
+}
+
 BOOL isPictureInPictureActive(MLPIPController *pip) {
     return [pip respondsToSelector:@selector(pictureInPictureActive)] ? [pip pictureInPictureActive] : [pip isPictureInPictureActive];
 }
@@ -528,6 +532,7 @@ NSBundle *YouPiPBundle() {
     %init(Icon);
     [[NSUserDefaults standardUserDefaults] registerDefaults:@{
         EnabledKey: @YES,
+        CaptionsKey: @YES,
     }];
     if (!TweakEnabled()) return;
     PiPIconPath = [tweakBundle pathForResource:@"yt-pip-overlay" ofType:@"png"];

@@ -3,6 +3,9 @@
 "ENABLED" = "เปิดใช้งาน";
 "ENABLED_DESC" = "ต้องรีสตาร์ทแอป";
 
+"CAPTIONS" = "คำบรรยาย";
+"CAPTIONS_DESC" = "แสดงคำบรรยายใน PiP";
+
 "USE_PIP_BUTTON" = "ใช้ปุ่ม PiP";
 "USE_PIP_BUTTON_DESC" = "เพิ่มปุ่ม PiP บนวิดีโอคอนโทรลโอเวอร์เลย์เพื่อเปิดใช้งาน PiP แทนการปิดแอป";
 

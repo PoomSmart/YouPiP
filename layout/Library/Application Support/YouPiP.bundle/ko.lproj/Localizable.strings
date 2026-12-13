@@ -3,6 +3,9 @@
 "ENABLED" = "활성화";
 "ENABLED_DESC" = "앱 재시작이 필요합니다.";
 
+"CAPTIONS" = "자막";
+"CAPTIONS_DESC" = "PiP에서 자막을 표시합니다.";
+
 "USE_PIP_BUTTON" = "PiP 버튼 사용";
 "USE_PIP_BUTTON_DESC" = "홈 화면으로 나가는 대신 동영상 컨트롤 오버레이에 PiP 버튼을 표시하여 PiP를 활성화합니다.";
 

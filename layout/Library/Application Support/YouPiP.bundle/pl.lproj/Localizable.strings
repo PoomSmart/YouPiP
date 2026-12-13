@@ -3,6 +3,9 @@
 "ENABLED" = "Włączone";
 "ENABLED_DESC" = "Wymaga ponownego uruchomienia aplikacji.";
 
+"CAPTIONS" = "Napisy";
+"CAPTIONS_DESC" = "Pokazuj napisy w PiP.";
+
 "USE_PIP_BUTTON" = "Użyj przycisku PiP";
 "USE_PIP_BUTTON_DESC" = "Dodaje przycisk PiP do interfejsu odtwarzacza aby aktywować funkcję PiP zamiast zamykać aplikację.";
 

@@ -3,6 +3,9 @@
 "ENABLED" = "Enabled";
 "ENABLED_DESC" = "Este necesară repornirea aplicației.";
 
+"CAPTIONS" = "Subtitrări";
+"CAPTIONS_DESC" = "Afișează subtitrările în PiP.";
+
 "USE_PIP_BUTTON" = "Utilizare buton PiP";
 "USE_PIP_BUTTON_DESC" = "Adaugă un buton PiP deasupra controalelor video pentru a activa PiP, în loc să închideți aplicația.";
 

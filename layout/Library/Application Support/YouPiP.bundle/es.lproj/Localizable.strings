@@ -3,6 +3,9 @@
 "ENABLED" = "Activado";
 "ENABLED_DESC" = "Es necesario reiniciar la aplicación";
 
+"CAPTIONS" = "Subtítulos";
+"CAPTIONS_DESC" = "Mostrar subtítulos en el PiP.";
+
 "USE_PIP_BUTTON" = "Utilizar botón PiP";
 "USE_PIP_BUTTON_DESC" = "Añade un botón PiP sobre la superposición de control de vídeo para activar PiP en lugar de cerrar la aplicación";
 

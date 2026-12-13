@@ -22,6 +22,7 @@ extern BOOL UseAllPiPMethod();
 extern BOOL NoMiniPlayerPiP();
 extern BOOL LegacyPiP();
 extern BOOL NonBackgroundable();
+extern BOOL YouPiPCaptionsEnabled();
 
 extern NSBundle *YouPiPBundle();
 
@@ -70,6 +71,16 @@ extern NSBundle *YouPiPBundle();
         }
         settingItemId:0];
     [sectionItems addObject:enabled];
+    YTSettingsSectionItem *captions = [%c(YTSettingsSectionItem) switchItemWithTitle:LOC(@"CAPTIONS")
+        titleDescription:LOC(@"CAPTIONS_DESC")
+        accessibilityIdentifier:nil
+        switchOn:YouPiPCaptionsEnabled()
+        switchBlock:^BOOL (YTSettingsCell *cell, BOOL enabled) {
+            [[NSUserDefaults standardUserDefaults] setBool:enabled forKey:CaptionsKey];
+            return YES;
+        }
+        settingItemId:0];
+    [sectionItems addObject:captions];
     YTSettingsSectionItem *activationMethod = [%c(YTSettingsSectionItem) switchItemWithTitle:LOC(@"USE_PIP_BUTTON")
         titleDescription:LOC(@"USE_PIP_BUTTON_DESC")
         accessibilityIdentifier:nil
