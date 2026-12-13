@@ -1,8 +1,14 @@
 # YouPiP
 
-This tweak enables native Picture-in-Picture feature for videos in iOS YouTube app, including the dedicated PiP button if preferred.
+Enables native Picture-in-Picture for videos in the iOS YouTube app. Play a video and dismiss the app to start PiP.
 
-You can activate PiP by playing the video and dismissing the app, or tapping PiP button in video tab bar or control overlay.
+- Captions: show captions in Picture in Picture, including Legacy PiP.
+- Use PiP Button: add a PiP button over the video control overlay to activate PiP instead of dismissing the app. The button can sit at the top or bottom of the overlay.
+- Use Video Tab Bar PiP Button: add a PiP button in the video tab bar to activate PiP instead of dismissing the app. App restart is required.
+- Unrestricted PiP Activation: allow PiP from the overlay button, the video tab bar button, or by dismissing the app.
+- Disable PiP for Mini Player: disable PiP while playing a video in the mini player.
+- Legacy PiP: use AVPlayerLayer for PiP. This reportedly fixes a speedup bug. App restart is required. On iOS 11 - 13 this is always on.
+- Non-backgroundable PiP: enable PiP for non-backgroundable video, when the installed YouTube version supports it.
 
 ## Build it yourself
 
