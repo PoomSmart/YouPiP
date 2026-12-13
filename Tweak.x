@@ -490,6 +490,10 @@ static BOOL shouldHandleAppWillResignActive(YTPlayerPIPController *self) {
     return NO;
 }
 
+- (BOOL)iosPlayerClientSharedConfigDefaultOffPremiumPip {
+    return NO;
+}
+
 %end
 
 #pragma mark - App background event
