@@ -1,5 +1,6 @@
 #import "Header.h"
 #import <objc/runtime.h>
+#import <version.h>
 
 static __weak AVPictureInPictureController *ActivePiP;
 static __weak UIView *ActiveCaptionView;
@@ -82,12 +83,15 @@ static UIView *YouPiPFindPiPVideoView(UIView *view) {
 }
 
 static void YouPiPEnumerateWindows(void (^block)(UIWindow *window)) {
-    if (@available(iOS 13.0, *)) {
+    if (IS_IOS_OR_NEWER(iOS_13_0)) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunguarded-availability-new"
         for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
             if (![scene isKindOfClass:[UIWindowScene class]]) continue;
             for (UIWindow *window in ((UIWindowScene *)scene).windows)
                 block(window);
         }
+#pragma clang diagnostic pop
         return;
     }
 #pragma clang diagnostic push
