@@ -1,4 +1,5 @@
 #import "Header.h"
+#import <YouTubeHeader/YTCaptionViewController.h>
 #import <objc/runtime.h>
 #import <version.h>
 
@@ -36,22 +37,6 @@ static BOOL PiPSessionActive;
 @end
 
 static YouPiPCaptionOverlay *CaptionOverlay;
-
-@interface NSObject (YouPiPCaptions)
-- (UIViewController *)pictureInPictureViewController;
-@end
-
-@interface UIView (YouPiPCaptions)
-- (UIView *)sbdlHostView;
-@end
-
-@interface UIViewController (YouPiPCaptions)
-- (UIView *)pictureInPicturePlayerLayerView;
-@end
-
-@interface YTCaptionViewController : UIViewController
-- (UIView *)captionView;
-@end
 
 extern BOOL TweakEnabled();
 extern BOOL YouPiPCaptionsEnabled();
@@ -102,7 +87,7 @@ static void YouPiPEnumerateWindows(void (^block)(UIWindow *window)) {
 }
 
 static UIView *YouPiPPiPVideoView(AVPictureInPictureController *pip) {
-    id adapter = nil;
+    AVPictureInPicturePlatformAdapter *adapter = nil;
     @try {
         adapter = [pip valueForKey:@"_platformAdapter"];
     } @catch (id ex) {}
@@ -112,7 +97,7 @@ static UIView *YouPiPPiPVideoView(AVPictureInPictureController *pip) {
         } @catch (id ex) {}
     }
 
-    UIViewController *pipViewController = nil;
+    AVPictureInPictureViewController *pipViewController = nil;
     if ([adapter respondsToSelector:@selector(pictureInPictureViewController)])
         pipViewController = [adapter pictureInPictureViewController];
     if (!pipViewController && adapter) {
@@ -152,7 +137,7 @@ static BOOL YouPiPIsSampleBufferContent(AVPictureInPictureController *pip) {
 
 static UIView *YouPiPVideoHost(UIView *pipView) {
     if ([pipView respondsToSelector:@selector(sbdlHostView)]) {
-        UIView *host = [pipView sbdlHostView];
+        UIView *host = [(AVPictureInPictureSampleBufferDisplayLayerView *)pipView sbdlHostView];
         if ([host isKindOfClass:[UIView class]]) return host;
     }
     @try {

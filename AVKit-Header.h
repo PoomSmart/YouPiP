@@ -4,6 +4,21 @@
 @interface AVPlayerController : UIResponder
 @end
 
+@interface AVPictureInPicturePlayerLayerView : UIView
+@end
+
+@interface AVPictureInPictureSampleBufferDisplayLayerView : AVPictureInPicturePlayerLayerView
+- (UIView *)sbdlHostView;
+@end
+
+@interface AVPictureInPictureViewController : UIViewController
+- (AVPictureInPicturePlayerLayerView *)pictureInPicturePlayerLayerView;
+@end
+
+@interface AVPictureInPicturePlatformAdapter : NSObject
+- (AVPictureInPictureViewController *)pictureInPictureViewController;
+@end
+
 @interface AVPictureInPictureControllerContentSource (Private)
 @property (assign) bool hasInitialRenderSize;
 @end
